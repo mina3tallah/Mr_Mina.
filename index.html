@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Mina Atallah - العاب الرياضيات التفاعلية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#FF6B35;--s:#4ECDC4;--a:#FFE66D;--pu:#9B5DE5;--pi:#F15BB5;--d:#2D3436;--l:#F7F9FC;--g:#00C853;--r:#FF1744}
+body{font-family:'Tajawal',sans-serif;background:var(--l);color:var(--d);overflow-x:hidden}
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.sh{position:absolute;opacity:.08;animation:fl 20s infinite ease-in-out}
+.sh:nth-child(1){top:10%;left:10%;width:80px;height:80px;background:var(--p);border-radius:50%;animation-delay:0s}
+.sh:nth-child(2){top:20%;right:15%;width:60px;height:60px;background:var(--s);transform:rotate(45deg);animation-delay:2s}
+.sh:nth-child(3){top:60%;left:20%;width:100px;height:100px;background:var(--a);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);animation-delay:4s}
+.sh:nth-child(4){top:40%;right:25%;width:70px;height:70px;background:var(--pu);border-radius:30% 70% 70% 30%/30% 30% 70% 70%;animation-delay:1s}
+.sh:nth-child(5){top:80%;left:50%;width:90px;height:90px;background:var(--pi);border-radius:50%;animation-delay:3s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-30px) rotate(120deg)}66%{transform:translateY(15px) rotate(240deg)}}
+.hdr{background:linear-gradient(135deg,var(--p),var(--pi));padding:15px 30px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.15);flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:15px}
+.lg-ic{width:55px;height:55px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 15px rgba(0,0,0,.2);animation:bn 2s infinite}
+@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.lg-tx h1{color:#fff;font-size:1.6rem;font-weight:900;text-shadow:2px 2px 4px rgba(0,0,0,.2)}
+.lg-tx span{color:var(--a);font-size:.85rem;font-weight:700}
+.sts{display:flex;gap:20px;align-items:center}
+.st-bx{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:8px 18px;border-radius:25px;color:#fff;display:flex;align-items:center;gap:8px;font-weight:700;border:2px solid rgba(255,255,255,.3)}
+.hero{background:linear-gradient(135deg,#667eea,#764ba2);padding:60px 30px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);background-size:30px 30px;animation:mg 20s linear infinite}
+@keyframes mg{0%{transform:translate(0,0)}100%{transform:translate(30px,30px)}}
+.hc{position:relative;z-index:1}
+.hm{font-size:5rem;margin-bottom:15px;animation:wv 3s ease-in-out infinite;display:inline-block}
+@keyframes wv{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.hero h2{color:#fff;font-size:2.5rem;font-weight:900;margin-bottom:10px;text-shadow:3px 3px 6px rgba(0,0,0,.3)}
+.hero p{color:rgba(255,255,255,.9);font-size:1.3rem;font-weight:500;max-width:600px;margin:0 auto 25px}
+.hb{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.hbd{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:10px 25px;border-radius:30px;color:#fff;font-weight:700;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;gap:8px}
+.nav{display:flex;justify-content:center;gap:10px;padding:20px;background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.1);flex-wrap:wrap}
+.nt{padding:12px 28px;border:none;border-radius:30px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:8px}
+.nt.on{background:linear-gradient(135deg,var(--p),var(--pi));color:#fff;transform:translateY(-2px);box-shadow:0 5px 20px rgba(255,107,53,.4)}
+.nt:not(.on){background:var(--l);color:var(--d)}
+.nt:not(.on):hover{background:#e8ecf1;transform:translateY(-2px)}
+.mc{max-width:1400px;margin:0 auto;padding:40px 20px;position:relative;z-index:1}
+.st{display:none}
+.st.on{display:block}
+.shd{text-align:center;margin-bottom:40px}
+.shd h2{font-size:2rem;font-weight:900;color:var(--d);margin-bottom:10px}
+.shd p{color:#666;font-size:1.1rem}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:25px;margin-bottom:50px}
+.gc{background:#fff;border-radius:25px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.1);transition:all .4s;cursor:pointer;position:relative}
+.gc:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.gch{padding:30px;text-align:center;position:relative;overflow:hidden}
+.gch::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1px);background-size:20px 20px}
+.gic{font-size:4rem;margin-bottom:15px;position:relative;z-index:1;display:inline-block;animation:fi 3s ease-in-out infinite}
+@keyframes fi{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.gch h3{color:#fff;font-size:1.4rem;font-weight:800;position:relative;z-index:1}
+.gcb{padding:25px}
+.gcb p{color:#555;font-size:.95rem;line-height:1.7;margin-bottom:15px}
+.gt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tg{padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:700}
+.de{background:#E8F5E9;color:#2E7D32}
+.dm{background:#FFF3E0;color:#EF6C00}
+.dh{background:#FCE4EC;color:#C2185B}
+.gst{display:flex;justify-content:space-between;align-items:center;padding-top:15px;border-top:2px dashed #eee}
+.gst span{display:flex;align-items:center;gap:5px;font-size:.9rem;color:#777;font-weight:600}
+.pb{width:100%;padding:15px;border:none;border-radius:15px;font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;cursor:pointer;transition:all .3s;margin-top:15px;position:relative;overflow:hidden}
+.pb:hover{transform:scale(1.05)}
+.mo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);backdrop-filter:blur(5px);display:none;justify-content:center;align-items:center;z-index:1000;padding:20px}
+.mo.on{display:flex}
+.md{background:#fff;border-radius:30px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;position:relative;animation:mi .4s ease}
+@keyframes mi{from{transform:scale(.8) translateY(50px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.mh{padding:30px;text-align:center;position:relative}
+.mc2{position:absolute;top:15px;left:15px;width:40px;height:40px;border:none;background:rgba(255,255,255,.3);border-radius:50%;color:#fff;font-size:1.2rem;cursor:pointer;transition:all .3s}
+.mc2:hover{background:rgba(255,255,255,.5);transform:rotate(90deg)}
+.mb{padding:30px}
+.ss{text-align:center;padding:40px 20px}
+.ss h2{font-size:1.8rem;margin-bottom:15px;color:var(--d)}
+.ss p{color:#666;margin-bottom:30px;font-size:1.1rem}
+.ds{display:flex;justify-content:center;gap:15px;margin-bottom:30px;flex-wrap:wrap}
+.db{padding:15px 35px;border:3px solid #e0e0e0;border-radius:15px;background:#fff;font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .3s}
+.db:hover,.db.sel{border-color:var(--p);background:#FFF3E0;color:var(--p)}
+.gi{text-align:center}
+.gp{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.pbr{flex:1;height:12px;background:#e0e0e0;border-radius:10px;margin:0 15px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--s),var(--g));border-radius:10px;transition:width .5s ease}
+.sd{font-size:1.3rem;font-weight:800;color:var(--p)}
+.tm{font-size:1.5rem;font-weight:900;color:var(--r);margin-bottom:20px}
+.tm.wa{animation:pu 1s infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.gq{background:linear-gradient(135deg,#f5f7fa,#e4e8ec);padding:30px;border-radius:20px;margin-bottom:25px;font-size:1.5rem;font-weight:800;color:var(--d);line-height:2}
+.gq .hl{color:var(--p);font-size:1.8rem}
+.ao{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:25px}
+.ab{padding:20px;border:3px solid #e0e0e0;border-radius:15px;background:#fff;font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:800;color:var(--d);cursor:pointer;transition:all .3s}
+.ab:hover{border-color:var(--s);background:#E0F7FA;transform:translateY(-3px)}
+.ab.co{border-color:var(--g);background:#E8F5E9;color:var(--g);animation:cp .5s ease}
+.ab.wr{border-color:var(--r);background:#FFEBEE;color:var(--r);animation:sh .5s ease}
+@keyframes cp{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.fb{padding:20px;border-radius:15px;margin-bottom:20px;font-weight:700;font-size:1.1rem;display:none}
+.fb.on{display:block;animation:si .3s ease}
+.fb.ok{background:#E8F5E9;color:#2E7D32;border:2px solid #81C784}
+.fb.no{background:#FFEBEE;color:#C62828;border:2px solid #EF5350}
+@keyframes si{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.hb2{background:linear-gradient(135deg,var(--a),#FFD54F);border:none;padding:10px 25px;border-radius:25px;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer;margin-bottom:15px;transition:all .3s}
+.hb2:hover{transform:scale(1.05)}
+.ht{background:#FFF8E1;padding:15px;border-radius:10px;margin-bottom:15px;color:#F57F17;font-weight:600;display:none}
+.ht.on{display:block;animation:si .3s ease}
+.rs{text-align:center;padding:40px 20px}
+.rs .tr{font-size:6rem;margin-bottom:20px;animation:tb 1s ease infinite}
+@keyframes tb{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.rs h2{font-size:2rem;color:var(--d);margin-bottom:15px}
+.fs{font-size:3rem;font-weight:900;color:var(--p);margin-bottom:10px}
+.st2{font-size:2.5rem;margin-bottom:20px}
+.st2 span{display:inline-block;animation:sp .5s ease forwards;opacity:0}
+@keyframes sp{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.cc{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2000;overflow:hidden}
+.cf{position:absolute;width:10px;height:10px;animation:cf 3s ease-out forwards}
+@keyframes cf{0%{transform:translateY(-100px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.lb{background:#fff;border-radius:25px;padding:30px;box-shadow:0 10px 40px rgba(0,0,0,.1);margin-bottom:40px}
+.lb h2{text-align:center;margin-bottom:25px;font-size:1.8rem;color:var(--d)}
+.li{display:flex;align-items:center;padding:15px;border-radius:15px;margin-bottom:10px;transition:all .3s}
+.li:hover{background:var(--l);transform:translateX(-5px)}
+.rn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;margin-left:15px}
+.r1{background:linear-gradient(135deg,#FFD700,#FFA000);color:#fff}
+.r2{background:linear-gradient(135deg,#C0C0C0,#9E9E9E);color:#fff}
+.r3{background:linear-gradient(135deg,#CD7F32,#A1887F);color:#fff}
+.ro{background:#eee;color:#666}
+.li div{flex:1}
+.li h4{font-size:1.1rem;margin-bottom:3px}
+.li span{font-size:.85rem;color:#888}
+.ls{font-size:1.3rem;font-weight:900;color:var(--p)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:40px}
+.ac{background:#fff;border-radius:20px;padding:25px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,.08);transition:all .3s;border:3px solid transparent}
+.ac:hover{transform:translateY(-5px);border-color:var(--a)}
+.ac.lk{opacity:.5;filter:grayscale(1)}
+.ac .ai{font-size:3rem;margin-bottom:10px}
+.ac h4{font-size:1rem;margin-bottom:5px}
+.ac p{font-size:.85rem;color:#888}
+.ft{background:var(--d);color:#fff;padding:40px 30px;text-align:center}
+.ft h3{font-size:1.5rem;margin-bottom:15px}
+.ft p{color:rgba(255,255,255,.7);margin-bottom:20px}
+.fs2{display:flex;justify-content:center;gap:15px}
+.fs2 a{width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;transition:all .3s;text-decoration:none}
+.fs2 a:hover{background:var(--p);transform:translateY(-5px)}
+@media(max-width:768px){.hero h2{font-size:1.8rem}.gg{grid-template-columns:1fr}.ao{grid-template-columns:1fr}.nav{gap:5px}.nt{padding:10px 18px;font-size:.9rem}.sts{gap:10px}.st-bx{padding:6px 12px;font-size:.85rem}}
+</style>
+/* New styles for physical games */
+.phys-card{background:linear-gradient(135deg,#FF6B35,#F15BB5)!important}
+.phys-icon{font-size:3.5rem;margin-bottom:15px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.phys-instructions{background:#FFF3E0;border:3px dashed #FF6B35;border-radius:20px;padding:25px;margin:20px 0;text-align:right}
+.phys-instructions h3{color:#E65100;margin-bottom:15px;font-size:1.3rem}
+.phys-instructions ul{list-style:none;padding:0}
+.phys-instructions li{padding:8px 0;border-bottom:1px dashed #FFE0B2;font-size:1rem;color:#5D4037}
+.phys-instructions li:before{content:"✓";color:#00C853;margin-left:10px;font-weight:900}
+.phys-materials{background:#E8F5E9;border-radius:15px;padding:20px;margin:15px 0}
+.phys-materials h4{color:#2E7D32;margin-bottom:10px}
+.phys-materials span{display:inline-block;background:#fff;padding:5px 15px;border-radius:20px;margin:5px;font-size:.9rem;color:#388E3C;border:2px solid #81C784}
+.phys-score-board{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
+.phys-score-item{background:#fff;border-radius:15px;padding:15px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.phys-score-item .num{font-size:2rem;font-weight:900;color:var(--p)}
+.phys-score-item .lbl{font-size:.85rem;color:#888}
+.phys-action-btn{background:linear-gradient(135deg,#FF6B35,#F15BB5)!important;font-size:1.3rem!important;padding:20px!important}
+.phys-timer-big{font-size:4rem;font-weight:900;color:var(--p);text-align:center;margin:20px 0;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.phys-team-input{width:100%;padding:15px;border:3px solid #e0e0e0;border-radius:15px;font-family:'Tajawal',sans-serif;font-size:1.1rem;margin:10px 0;transition:all .3s}
+.phys-team-input:focus{border-color:var(--p);outline:none}
+.phys-print-btn{background:#4ECDC4!important;margin-top:10px}
+.phys-game{display:none}
+.phys-game.on{display:block;animation:si .3s ease}
+
+<base target="_blank">
+</head>
+<body>
+<div class="bg"><div class="sh"></div><div class="sh"></div><div class="sh"></div><div class="sh"></div><div class="sh"></div></div>
+<div class="cc" id="cc"></div>
+
+<header class="hdr">
+<div class="logo"><div class="lg-ic">👨‍🏫</div><div class="lg-tx"><h1>Mr Mina Atallah</h1><span>العاب الرياضيات التفاعلية</span></div></div>
+<div class="sts">
+<div class="st-bx">⭐ <span id="tp">0</span></div>
+<div class="st-bx">🏆 <span id="tg">0</span></div>
+<div class="st-bx">🎯 <span id="sk">0</span></div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hc">
+<div class="hm">🧮</div>
+<h2>تعلم الرياضيات بمتعة وتحدي!</h2>
+<p>العاب تفاعلية مصممة خصيصا لتطوير مهارات التفكير العليا في الرياضيات للمرحلة الابتدائية</p>
+<div class="hb">
+<div class="hbd">🧠 تفكير نقدي</div>
+<div class="hbd">🎯 حل مسائل</div>
+<div class="hbd">⚡ سرعة ودقة</div>
+<div class="hbd">🏅 تحديات يومية</div>
+</div>
+</div>
+</section>
+
+<nav class="nav">
+<button class="nt on" onclick="shs('gm',this)">🎮 الالعاب</button>
+<button class="nt" onclick="shs('lb',this)">🏆 المتصدرين</button>
+<button class="nt" onclick="shs('ac',this)">🎖️ الانجازات</button>
+<button class="nt" onclick="shs('pr',this)">👤 ملفي</button>
+</nav>
+
+<main class="mc">
+
+<section id="gm" class="st on">
+<div class="shd"><h2>🎮 اختر لعبتك المفضلة</h2><p>العاب مصممة لتطوير مهارات التفكير العليا في الرياضيات</p></div>
+<div class="gg">
+
+<div class="gc" onclick="og('adv')">
+<div class="gch" style="background:linear-gradient(135deg,#667eea,#764ba2)"><div class="gic">🏰</div><h3>مغامرات الارقام السحرية</h3></div>
+<div class="gcb">
+<p>انطلق في مغامرة سحرية لحل الالغاز الرياضية وفتح البوابات المغلقة. كل مسألة تقربك من الكنز!</p>
+<div class="gt"><span class="tg dm">متوسط</span><span class="tg">تفكير منطقي</span><span class="tg">مسائل متعددة الخطوات</span></div>
+<div class="gst"><span>⏱️ 5 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 1.2k لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#667eea,#764ba2)">العب الان! 🚀</button>
+</div></div>
+
+<div class="gc" onclick="og('fra')">
+<div class="gch" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><div class="gic">🍕</div><h3>مطبخ الكسور</h3></div>
+<div class="gcb">
+<p>تعلم الكسور من خلال تقسيم البيتزا والكعك! لعبة تفاعلية تجمع بين المتعة والتعلم العملي.</p>
+<div class="gt"><span class="tg de">سهل</span><span class="tg">تطبيق عملي</span><span class="tg">كسور</span></div>
+<div class="gst"><span>⏱️ 4 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 980 لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#f093fb,#f5576c)">العب الان! 🍕</button>
+</div></div>
+
+<div class="gc" onclick="og('spd')">
+<div class="gch" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><div class="gic">⚡</div><h3>سباق المعادلات السريع</h3></div>
+<div class="gcb">
+<p>سباق ضد الزمن! حل المعادلات بأسرع ما يمكن لتتقدم في السباق. اختبر سرعتك ودقتك!</p>
+<div class="gt"><span class="tg dh">صعب</span><span class="tg">سرعة</span><span class="tg">معادلات</span></div>
+<div class="gst"><span>⏱️ 3 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 750 لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">العب الان! ⚡</button>
+</div></div>
+
+<div class="gc" onclick="og('geo')">
+<div class="gch" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><div class="gic">📐</div><h3>الغاز الهندسة</h3></div>
+<div class="gcb">
+<p>اكتشف اسرار الاشكال الهندسية! حل الالغاز ثلاثية الابعاد وتعلم المساحة والمحيط بطريقة ممتعة.</p>
+<div class="gt"><span class="tg dm">متوسط</span><span class="tg">تفكير مكاني</span><span class="tg">هندسة</span></div>
+<div class="gst"><span>⏱️ 6 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 620 لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#333">العب الان! 📐</button>
+</div></div>
+
+<div class="gc" onclick="og('c24')">
+<div class="gch" style="background:linear-gradient(135deg,#fa709a,#fee140)"><div class="gic">🎯</div><h3>تحدي 24</h3></div>
+<div class="gcb">
+<p>استخدم 4 ارقام واي عملية حسابية للوصول الى 24! لعبة تطور المرونة الذهنية والتفكير الابداعي.</p>
+<div class="gt"><span class="tg dh">صعب</span><span class="tg">مرونة ذهنية</span><span class="tg">عمليات حسابية</span></div>
+<div class="gst"><span>⏱️ 4 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 890 لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#fa709a,#fee140);color:#333">العب الان! 🎯</button>
+</div></div>
+
+<div class="gc" onclick="og('wp')">
+<div class="gch" style="background:linear-gradient(135deg,#a8edea,#fed6e3)"><div class="gic">📝</div><h3>مسائل الرياضيات الواقعية</h3></div>
+<div class="gcb">
+<p>حل مسائل من الحياة الواقعية! من شراء الحلويات الى تخطيط الرحلات - تعلم الرياضيات من خلال التطبيق العملي.</p>
+<div class="gt"><span class="tg dm">متوسط</span><span class="tg">تطبيق عملي</span><span class="tg">مسائل نصية</span></div>
+<div class="gst"><span>⏱️ 7 دقائق</span><span>❓ 5 اسئلة</span><span>🔥 1.1k لعب</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#a8edea,#fed6e3);color:#333">العب الان! 📝</button>
+</div></div>
+
+
+<div class="gc" onclick="og('g6')">
+<div class="gch" style="background:linear-gradient(135deg,#E91E63,#9C27B0)"><div class="gic">🎓</div><h3>تحدي الصف السادس - الهندسة المتقدمة</h3></div>
+<div class="gcb">
+<p>تحدي متقدم للصف السادس الابتدائي! اختبر مهاراتك في النسبة المئوية، المنشور، الهرم، المكعب، المستطيل، والأشكال الهندسية. وقت إضافي للتفكير العميق!</p>
+<div class="gt"><span class="tg dh">صعب</span><span class="tg">الصف السادس</span><span class="tg">هندسة متقدمة</span></div>
+<div class="gst"><span>⏱️ 100 ثانية</span><span>❓ 5 اسئلة</span><span>🔥 جديد!</span></div>
+<button class="pb" style="background:linear-gradient(135deg,#E91E63,#9C27B0)">العب الان! 🎓</button>
+</div></div>
+
+</div>
+</section>
+
+
+<!-- NEW PHYSICAL GAMES SECTION -->
+<div class="gc phys-card" onclick="og('bingo')">
+<div class="gch" style="background:linear-gradient(135deg,#FF6B35,#F15BB5)"><div class="gic phys-icon">🎱</div><h3>بينغو الرياضيات</h3></div>
+<div class="gcb">
+<p>لعبة فعلية ممتعة! اطبع بطاقة بينغو وشارك أصدقاءك في تحدي الجمع والطرح والضرب. من يكمل الصف أولاً يفوز!</p>
+<div class="gt"><span class="tg de">جميع الصفوف</span><span class="tg">لعبة فعلية</span><span class="tg">جماعي</span></div>
+<div class="gst"><span>👥 2-20 لاعب</span><span>⏱️ 10-15 دقيقة</span><span>🖨️ تحتاج طباعة</span></div>
+<button class="pb phys-action-btn">العب الان! 🎱</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('twister')">
+<div class="gch" style="background:linear-gradient(135deg,#00C853,#4ECDC4)"><div class="gic phys-icon">🦶</div><h3>تويستر الرياضيات</h3></div>
+<div class="gcb">
+<p>حرك جسمك وفكر في نفس الوقت! ارسم دوائر بالأرقام على الأرض واتبع تعليمات المعلن. لعبة تجمع بين الرياضة والرياضيات!</p>
+<div class="gt"><span class="tg de">الصف 1-4</span><span class="tg">حركة + تعلم</span><span class="tg">جماعي</span></div>
+<div class="gst"><span>👥 2-6 لاعبين</span><span>⏱️ 10 دقائق</span><span>📍 تحتاج مساحة</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#00C853,#4ECDC4)!important">العب الان! 🦶</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('race')">
+<div class="gch" style="background:linear-gradient(135deg,#9B5DE5,#F15BB5)"><div class="gic phys-icon">🏃</div><h3>سباق الحقائق</h3></div>
+<div class="gcb">
+<p>تحدي جماعي مثير! فريقان يتنافسان على حل مسائل الضرب والقسمة بأسرع وقت. اختبر سرعة فريقك ودقته!</p>
+<div class="gt"><span class="tg dm">الصف 3-6</span><span class="tg">تنافسي</span><span class="tg">سرعة</span></div>
+<div class="gst"><span>👥 فريقان</span><span>⏱️ 5-10 دقائق</span><span>📝 تحتاج ورق</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#9B5DE5,#F15BB5)!important">العب الان! 🏃</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('market')">
+<div class="gch" style="background:linear-gradient(135deg,#FF6B35,#FFE66D)"><div class="gic phys-icon">🛒</div><h3>سوق الرياضيات</h3></div>
+<div class="gcb">
+<p>افتح متجرك الخاص! استخدم عملات وهمية لشراء وبيع السلع. تعلم الكسور والنسبة المئوية والعمليات الحسابية من خلال التجربة العملية!</p>
+<div class="gt"><span class="tg dm">الصف 4-6</span><span class="tg">تطبيق عملي</span><span class="tg">محاكاة</span></div>
+<div class="gst"><span>👥 4-8 لاعبين</span><span>⏱️ 15-20 دقيقة</span><span>💰 عملات وهمية</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#FF6B35,#FFE66D)!important;color:#333">العب الان! 🛒</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('shapes')">
+<div class="gch" style="background:linear-gradient(135deg,#43e97b,#00C853)"><div class="gic phys-icon">🔷</div><h3>صياد الأشكال</h3></div>
+<div class="gcb">
+<p>ابحث عن الأشكال الهندسية في الفصل أو المنزل! لعبة مغامرة تجعلك ترى الرياضيات في كل مكان حولك. من يجد أكبر عدد من الأشكال يفوز!</p>
+<div class="gt"><span class="tg de">الصف 1-3</span><span class="tg">استكشاف</span><span class="tg">هندسة</span></div>
+<div class="gst"><span>👥 2-10 لاعبين</span><span>⏱️ 10 دقائق</span><span>🔍 تحتاج ملاحظة</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#43e97b,#00C853)!important">العب الان! 🔷</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('dice')">
+<div class="gch" style="background:linear-gradient(135deg,#667eea,#4facfe)"><div class="gic phys-icon">🎲</div><h3>نرد الأفعال</h3></div>
+<div class="gcb">
+<p>نرد الحركة + نرد الأرقام = متعة لا تنتهي! اقرأ الرقم وافعل الحركة المطلوبة مرات العدد. لعبة نشاط للغاية!</p>
+<div class="gt"><span class="tg de">الصف 1-3</span><span class="tg">نشاط بدني</span><span class="tg">جمع/طرح</span></div>
+<div class="gst"><span>👥 2-6 لاعبين</span><span>⏱️ 10 دقائق</span><span>🎲 تحتاج نرد</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#667eea,#4facfe)!important">العب الان! 🎲</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('jeopardy')">
+<div class="gch" style="background:linear-gradient(135deg,#E91E63,#FF6B35)"><div class="gic phys-icon">❓</div><h3>جيبردي الرياضيات</h3></div>
+<div class="gcb">
+<p>برنامج مسابقات تلفزيوني في فصلك! فئات متنوعة: هندسة، كسور، نسبة مئوية، ومسائل نصية. اختر الفئة والنقاط واجب على السؤال!</p>
+<div class="gt"><span class="tg dh">الصف 5-6</span><span class="tg">مسابقة</span><span class="tg">شامل</span></div>
+<div class="gst"><span>👥 فريقان</span><span>⏱️ 20-30 دقيقة</span><span>📋 تحتاج لوحة</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#E91E63,#FF6B35)!important">العب الان! ❓</button>
+</div></div>
+
+<div class="gc phys-card" onclick="og('hopscotch')">
+<div class="gch" style="background:linear-gradient(135deg,#9C27B0,#E91E63)"><div class="gic phys-icon">⬜</div><h3>قفز على الإجابة</h3></div>
+<div class="gcb">
+<p>ارسم مربعات بالأرقام في الملعب أو الفصل! المعلن يسأل والطالب يركض ويقفز على الإجابة الصحيحة. لعبة حركية ممتعة!</p>
+<div class="gt"><span class="tg de">جميع الصفوف</span><span class="tg">حركة</span><span class="tg">سرعة</span></div>
+<div class="gst"><span>👥 4-15 لاعب</span><span>⏱️ 10 دقائق</span><span>🖍️ طباشير/شريط</span></div>
+<button class="pb phys-action-btn" style="background:linear-gradient(135deg,#9C27B0,#E91E63)!important">العب الان! ⬜</button>
+</div></div>
+<section id="lb" class="st">
+<div class="shd"><h2>🏆 لوحة المتصدرين</h2><p>تنافس مع اصدقائك وكن من الافضل!</p></div>
+<div class="lb">
+<h2>🔥 الاسبوع الحالي</h2>
+<div class="li"><div class="rn r1">1</div><div><h4>احمد محمد</h4><span>مغامرات الارقام السحرية</span></div><div class="ls">2,450 ⭐</div></div>
+<div class="li"><div class="rn r2">2</div><div><h4>سارة علي</h4><span>تحدي 24</span></div><div class="ls">2,180 ⭐</div></div>
+<div class="li"><div class="rn r3">3</div><div><h4>يوسف خالد</h4><span>سباق المعادلات السريع</span></div><div class="ls">1,950 ⭐</div></div>
+<div class="li"><div class="rn ro">4</div><div><h4>نورا سامي</h4><span>مطبخ الكسور</span></div><div class="ls">1,720 ⭐</div></div>
+<div class="li"><div class="rn ro">5</div><div><h4>عمر ابراهيم</h4><span>الغاز الهندسة</span></div><div class="ls">1,580 ⭐</div></div>
+</div>
+</section>
+
+<section id="ac" class="st">
+<div class="shd"><h2>🎖️ انجازاتك</h2><p>اجمع الشارات وكن بطل الرياضيات!</p></div>
+<div class="ag">
+<div class="ac" id="a1"><div class="ai">🌟</div><h4>البداية المشرقة</h4><p>اكمل اول لعبة</p></div>
+<div class="ac lk" id="a2"><div class="ai">🔥</div><h4>السلسلة الذهبية</h4><p>5 اجابات صحيحة متتالية</p></div>
+<div class="ac lk" id="a3"><div class="ai">⚡</div><h4>البرق السريع</h4><p>اكمل لعبة في اقل من دقيقتين</p></div>
+<div class="ac lk" id="a4"><div class="ai">🧠</div><h4>عبقري الرياضيات</h4><p>100 اجابة صحيحة</p></div>
+<div class="ac lk" id="a5"><div class="ai">🏆</div><h4>بطل الاسبوع</h4><p>كن الاول في لوحة المتصدرين</p></div>
+<div class="ac lk" id="a6"><div class="ai">🎯</div><h4>الاتقان الكامل</h4><p>اكمل جميع الالعاب بنسبة 100%</p></div>
+<div class="ac lk" id="a7"><div class="ai">🍕</div><h4>سيد الكسور</h4><p>اكمل لعبة الكسور بدرجة كاملة</p></div>
+<div class="ac lk" id="a8"><div class="ai">📐</div><h4>مهندس المستقبل</h4><p>اكمل 10 الغاز هندسية</p></div>
+</div>
+</section>
+
+
+<div class="ac lk" id="a9"><div class="ai">🎱</div><h4>ملك البينغو</h4><p>اكمل لعبة بينغو الرياضيات</p></div>
+<div class="ac lk" id="a10"><div class="ai">🏃</div><h4>العداء السريع</h4><p>شارك في 3 ألعاب فعلية</p></div>
+<div class="ac lk" id="a11"><div class="ai">🛒</div><h4>تاجر ناجح</h4><p>اكمل لعبة سوق الرياضيات</p></div>
+<div class="ac lk" id="a12"><div class="ai">👥</div><h4>نجم الفريق</h4><p>افوز في لعبة جماعية</p></div>
+<section id="pr" class="st">
+<div class="shd"><h2>👤 ملفك الشخصي</h2><p>تتبع تقدمك وانجازاتك</p></div>
+<div class="lb">
+<div style="text-align:center;padding:30px">
+<div style="font-size:5rem;margin-bottom:15px">👨‍🎓</div>
+<h2 style="margin-bottom:10px">طالب متميز</h2>
+<p style="color:#888;margin-bottom:30px">المستوى 3 - متعلم نشط</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:500px;margin:0 auto">
+<div style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:20px;border-radius:15px"><div style="font-size:2rem;font-weight:900" id="pp">0</div><div style="font-size:.9rem">النقاط</div></div>
+<div style="background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;padding:20px;border-radius:15px"><div style="font-size:2rem;font-weight:900" id="pg">0</div><div style="font-size:.9rem">الالعاب</div></div>
+<div style="background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;padding:20px;border-radius:15px"><div style="font-size:2rem;font-weight:900" id="pa">0</div><div style="font-size:.9rem">الانجازات</div></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="mo" id="mo">
+<div class="md">
+<div class="mh" id="mh" style="background:linear-gradient(135deg,#667eea,#764ba2)">
+<button class="mc2" onclick="cg()">✕</button>
+<div class="gic" id="mic" style="font-size:3rem;margin-bottom:10px">🏰</div>
+<h2 id="mt" style="color:#fff;font-size:1.5rem">مغامرات الارقام السحرية</h2>
+</div>
+<div class="mb" id="mb">
+
+<div class="ss" id="ss">
+<h2>هل انت مستعد للتحدي؟</h2>
+<p>اختر مستوى الصعوبة وابدأ المغامرة!</p>
+<div class="ds">
+<button class="db" onclick="sd('e')">😊 سهل</button>
+<button class="db sel" onclick="sd('m')">🤔 متوسط</button>
+<button class="db" onclick="sd('h')">😰 صعب</button>
+</div>
+<button class="pb" id="spb" style="background:linear-gradient(135deg,#667eea,#764ba2);max-width:300px;margin:0 auto" onclick="sg()">ابدأ اللعب! 🚀</button>
+</div>
+
+<div class="gi" id="gi" style="display:none">
+<div class="gp">
+<span>السؤال <span id="cq">1</span> من <span id="tq">5</span></span>
+<div class="pbr"><div class="pf" id="pf" style="width:20%"></div></div>
+<span class="sd"><span id="cs">0</span> ⭐</span>
+</div>
+<div class="tm" id="tm">⏱️ 60</div>
+<div class="gq" id="gq">جاري تحميل السؤال...</div>
+<button class="hb2" onclick="sh()" id="hb">💡 تلميح (تكلفة: 5 نقاط)</button>
+<div class="ht" id="ht"></div>
+<div class="fb" id="fb"></div>
+<div class="ao" id="ao"></div>
+</div>
+
+<div class="rs" id="rs" style="display:none">
+<div class="tr">🏆</div>
+<h2>احسنت! اكملت التحدي!</h2>
+<div class="fs" id="fs">0</div>
+<div class="st2" id="st2"></div>
+<p id="rm" style="color:#666;margin-bottom:25px;font-size:1.1rem"></p>
+<button class="pb" id="rpb" style="background:linear-gradient(135deg,#667eea,#764ba2);max-width:300px;margin:0 auto 15px" onclick="rg()">العب مرة اخرى 🔄</button>
+<button class="pb" style="background:#eee;color:#666;max-width:300px;margin:0 auto" onclick="cg()">العودة للالعاب 🏠</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<footer class="ft">
+<h3>🧮 Mr Mina Atallah</h3>
+<p>تعلم الرياضيات بمتعة وابداع - مصمم خصيصا للمرحلة الابتدائية</p>
+<div class="fs2">
+<a href="#">📘</a>
+<a href="#">📺</a>
+<a href="#">📷</a>
+<a href="#">💬</a>
+</div>
+<p style="margin-top:20px;font-size:.9rem">© 2026 Mr Mina Atallah - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+
+
+const GD={
+adv:{t:'مغامرات الارقام السحرية',i:'🏰',c:'linear-gradient(135deg,#667eea,#764ba2)',q:{
+e:[{q:'اذا كان 5 + ⬜ = 12، فما هو العدد المفقود؟',a:'7',o:['6','7','8','9'],h:'اطرح 5 من 12'},{q:'ما هو ضعف العدد 8؟',a:'16',o:['14','15','16','18'],h:'8 × 2'},{q:'كم دقيقة في 3 ساعات؟',a:'180',o:['150','160','180','200'],h:'1 ساعة = 60 دقيقة'},{q:'ما ناتج 9 × 7؟',a:'63',o:['56','63','72','54'],h:'تذكر جدول الضرب'},{q:'رتب: 23، 32، 28، 19 من الاصغر',a:'19، 23، 28، 32',o:['19، 23، 28، 32','32، 28، 23، 19','23، 19، 28، 32','28، 23، 19، 32'],h:'ابحث عن اصغر عدد اولاً'}],
+m:[{q:'لدى Mr Mina 3 صناديق. في الاول ضعف ما في الثاني، وفي الثالث 5 اكثر من الاول. اذا كان المجموع 45، كم في الصندوق الثاني؟',a:'10',o:['8','10','12','15'],h:'لنفترض الثاني = س، الاول = 2س، الثالث = 2س + 5'},{q:'احمد يشتري 5 اقلام بـ 3 جنيهات للقلم. دفع بـ 20 جنيهاً. كم الباقي؟',a:'5',o:['3','4','5','6'],h:'احسب التكلفة الكلية ثم اطرح من 20'},{q:'ما هو العدد الذي اذا ضربته في نفسه واضفت 5 يصبح 54؟',a:'7',o:['6','7','8','9'],h:'س² + 5 = 54'},{q:'في فصل 24 طالباً، 3/8 منهم بنات. كم عدد البنات؟',a:'9',o:['6','8','9','12'],h:'24 × 3/8 = ؟'},{q:'المسافة بين المدينتين 180 كم. سيارة تسير بسرعة 60 كم/س. كم الساعة؟',a:'3',o:['2','2.5','3','4'],h:'الزمن = المسافة ÷ السرعة'}],
+h:[{q:'ثلاثة اعداد متتالية مجموعها 72. ما هو العدد الاوسط؟',a:'24',o:['22','23','24','25'],h:'لنفترض العدد الاوسط = س، فالاعداد س-1، س، س+1'},{q:'ساحة مستطيلة طولها ضعف عرضها. اذا كان المحيط 36 متراً، فما المساحة؟',a:'72',o:['64','72','81','96'],h:'المحيط = 2(طول + عرض)'},{q:'تسلسل: 2، 6، 12، 20، 30، ... ما هو العدد التالي؟',a:'42',o:['36','40','42','44'],h:'الفرق بين الاعداد: 4، 6، 8، 10، ...'},{q:'5 عمال يبنون جداراً في 8 ايام. كم يوماً يحتاج 8 عمال لبنائه؟',a:'5',o:['4','5','6','6.4'],h:'5 × 8 = 8 × س'},{q:'اذا كان 2^x = 32، فما قيمة x؟',a:'5',o:['4','5','6','8'],h:'2 × 2 × 2 × 2 × 2 = 32'}]
+}},
+fra:{t:'مطبخ الكسور',i:'🍕',c:'linear-gradient(135deg,#f093fb,#f5576c)',q:{
+e:[{q:'🍕 بيتزا مقسمة الى 8 قطع. اكلت 3 قطع. ما الكسر الذي يمثل ما اكلته؟',a:'3/8',o:['3/8','5/8','3/5','8/3'],h:'عدد القطع الماكولة / العدد الكلي'},{q:'اي الكسور اكبر: 1/2 او 1/3؟',a:'1/2',o:['1/2','1/3','متساويان','لا يمكن مقارنتهما'],h:'قسم دائرة الى نصف وثلث وقارن'},{q:'2/5 + 1/5 = ؟',a:'3/5',o:['3/10','3/5','2/5','1/5'],h:'المقامات متساوية، اجمع البسطات'},{q:'🎂 كعكة مقسمة الى 6 قطع. اعطيت صديقك 2/6. كم تبقى لك؟',a:'4/6',o:['2/6','3/6','4/6','5/6'],h:'6/6 - 2/6 = ؟'},{q:'اي من هذه الكسور يعادل 1/2؟',a:'2/4',o:['1/3','2/4','3/5','2/3'],h:'اضرب البسط والمقام في نفس العدد'}],
+m:[{q:'1/2 + 1/4 = ؟',a:'3/4',o:['2/6','3/4','1/6','2/4'],h:'وحد المقامات: 1/2 = 2/4'},{q:'🍕 لديك بيتزتان. اكلت 3/4 من الاولى و 1/2 من الثانية. كم اكلت بالمجمل؟',a:'5/4',o:['4/6','5/4','1','3/2'],h:'3/4 + 1/2 = 3/4 + 2/4'},{q:'3/5 من 20 طالباً يفضلون الرياضيات. كم عددهم؟',a:'12',o:['10','12','15','8'],h:'20 × 3/5 = ؟'},{q:'رتب من الاصغر: 2/3، 3/4، 1/2، 5/6',a:'1/2، 2/3، 3/4، 5/6',o:['1/2، 2/3، 3/4، 5/6','5/6، 3/4، 2/3، 1/2','2/3، 1/2، 3/4، 5/6','1/2، 3/4، 2/3، 5/6'],h:'وحد المقامات الى 12'},{q:'2/3 × 3/4 = ؟',a:'1/2',o:['6/12','1/2','5/7','6/7'],h:'اضرب البسط في البسط والمقام في المقام'}],
+h:[{q:'ابسط صورة لـ 18/24 هي:',a:'3/4',o:['9/12','3/4','6/8','2/3'],h:'اقسم البسط والمقام على 6'},{q:'1/3 ÷ 2/5 = ؟',a:'5/6',o:['2/15','5/6','3/10','1/2'],h:'اقلب الكسر الثاني واضرب'},{q:'🧁 لديك 24 كعكة. اعطيت 1/4 للاصدقاء و 1/3 للعائلة. كم تبقى؟',a:'10',o:['8','10','12','14'],h:'1/4 من 24 = 6، 1/3 من 24 = 8'},{q:'اي عدد اكبر: 0.75 او 3/4؟',a:'متساويان',o:['0.75','3/4','متساويان','لا يمكن المقارنة'],h:'حول 3/4 الى عدد عشري'},{q:'2 1/2 + 1 3/4 = ؟',a:'4 1/4',o:['3 4/6','4 1/4','3 1/2','4'],h:'اجمع الاعداد الصحيحة والكسور منفصلة'}]
+}},
+spd:{t:'سباق المعادلات السريع',i:'⚡',c:'linear-gradient(135deg,#4facfe,#00f2fe)',q:{
+e:[{q:'3 × 4 = ؟',a:'12',o:['10','11','12','14'],h:'3 + 3 + 3 + 3'},{q:'20 ÷ 5 = ؟',a:'4',o:['3','4','5','6'],h:'5 × ؟ = 20'},{q:'7 + 8 = ؟',a:'15',o:['14','15','16','17'],h:'7 + 3 + 5'},{q:'9 × 6 = ؟',a:'54',o:['52','54','56','58'],h:'10 × 6 - 6'},{q:'36 ÷ 6 = ؟',a:'6',o:['5','6','7','8'],h:'6 × 6 = 36'}],
+m:[{q:'12 × 8 = ؟',a:'96',o:['88','92','96','100'],h:'10 × 8 + 2 × 8'},{q:'144 ÷ 12 = ؟',a:'12',o:['10','11','12','14'],h:'12 × 12 = 144'},{q:'7 × 9 + 5 = ؟',a:'68',o:['63','65','68','72'],h:'اجعل الضرب اولاً'},{q:'100 - 37 = ؟',a:'63',o:['61','63','65','67'],h:'100 - 30 - 7'},{q:'15 × 4 ÷ 3 = ؟',a:'20',o:['18','20','22','25'],h:'15 × 4 = 60، ثم 60 ÷ 3'}],
+h:[{q:'25 × 16 = ؟',a:'400',o:['375','400','425','450'],h:'25 × 4 × 4'},{q:'128 ÷ 8 × 3 = ؟',a:'48',o:['42','46','48','52'],h:'128 ÷ 8 = 16، ثم 16 × 3'},{q:'9 × 9 - 7 × 8 = ؟',a:'25',o:['17','25','32','41'],h:'81 - 56'},{q:'45 × 11 = ؟',a:'495',o:['485','495','505','515'],h:'45 × 10 + 45'},{q:'72 ÷ (6 + 3) = ؟',a:'8',o:['6','8','12','18'],h:'الاقواس اولاً: 6 + 3 = 9'}]
+}},
+geo:{t:'الغاز الهندسة',i:'📐',c:'linear-gradient(135deg,#43e97b,#38f9d7)',q:{
+e:[{q:'كم ضلعاً للمربع؟',a:'4',o:['3','4','5','6'],h:'شكل رباعي الاضلاع'},{q:'كم زاوية قائمة في المستطيل؟',a:'4',o:['2','4','6','8'],h:'جميع زوايا المستطيل قائمة'},{q:'المثلث له كم زاوية؟',a:'3',o:['2','3','4','5'],h:'ثلاث زوايا داخلية'},{q:'محيط مربع طول ضلعه 5 سم = ؟',a:'20',o:['15','20','25','30'],h:'المحيط = 4 × الضلع'},{q:'مساحة مستطيل طوله 6 وعرضه 4 = ؟',a:'24',o:['20','24','28','30'],h:'المساحة = الطول × العرض'}],
+m:[{q:'مساحة مثلث قاعدته 8 وارتفاعه 5 = ؟',a:'20',o:['16','20','24','40'],h:'المساحة = 1/2 × القاعدة × الارتفاع'},{q:'محيط مثلث متساوي الاضلاع طول ضلعه 7 = ؟',a:'21',o:['14','21','28','35'],h:'3 × 7'},{q:'كم مربعاً يمكنك رسمه بتوصيل 4 نقاط؟',a:'1',o:['1','2','3','4'],h:'4 نقاط مرتبة على شكل مربع'},{q:'مساحة دائرة نصف قطرها 7 (π = 22/7) = ؟',a:'154',o:['144','154','164','174'],h:'π × r² = 22/7 × 49'},{q:'محيط مستطيل طوله 12 وعرضه 8 = ؟',a:'40',o:['36','40','44','48'],h:'2(12 + 8)'}],
+h:[{q:'حجم مكعب طول ضلعه 4 سم = ؟',a:'64',o:['48','64','72','96'],h:'الحجم = الضلع³'},{q:'مساحة سطح مكعب طول ضلعه 3 = ؟',a:'54',o:['36','48','54','72'],h:'6 × (الضلع)²'},{q:'زاوية داخلية للمضلع السداسي = ؟ درجة',a:'120',o:['108','120','135','144'],h:'(6-2) × 180 ÷ 6'},{q:'مساحة شبه المنحرف: قاعدتان 8 و 12، ارتفاع 5 = ؟',a:'50',o:['40','45','50','60'],h:'1/2 × (8+12) × 5'},{q:'كم مثلثاً في الشكل المكون من 5 خطوط متقاطعة؟',a:'10',o:['8','10','12','15'],h:'عدد المثلثات = n(n-1)/2'}]
+}},
+c24:{t:'تحدي 24',i:'🎯',c:'linear-gradient(135deg,#fa709a,#fee140)',q:{
+e:[{q:'استخدم: 2، 3، 4، 6 للوصول الى 24',a:'2×3×4=24',o:['2×3×4=24','6×4=24','2×6+3×4=24','3×4×2=24'],h:'2 × 3 × 4 = 24'},{q:'استخدم: 1، 2، 3، 8 للوصول الى 24',a:'8×3×1=24',o:['8×3×1=24','8×2+3+1=24','8×3=24','8×2×1+3=24'],h:'8 × 3 = 24'},{q:'استخدم: 4، 4، 4، 4 للوصول الى 24',a:'4×4+4+4=24',o:['4×4+4+4=24','4×4×4-4=24','4+4+4+4=24','4×4×4÷4=24'],h:'16 + 4 + 4 = 24'},{q:'استخدم: 2، 2، 6، 6 للوصول الى 24',a:'6×6-2×2=24',o:['6×6-2×2=24','6+6+2+2=24','6×2+6×2=24','6×6÷2+2=24'],h:'36 - 12 = 24'},{q:'استخدم: 1، 5، 5، 5 للوصول الى 24',a:'5×5-1×5=24',o:['5×5-1×5=24','5+5+5+1=24','5×5×1-5=24','5×5+1-5=24'],h:'25 - 5 = 24'}],
+m:[{q:'استخدم: 3، 3، 8، 8 للوصول الى 24',a:'8÷(3-8÷3)=24',o:['8×3=24','8÷(3-8÷3)=24','8+8+3+3=24','8×3+8-3=24'],h:'8 ÷ (1/3) = 24'},{q:'استخدم: 1، 4، 5، 6 للوصول الى 24',a:'6÷(1-5÷4)=24',o:['6×4=24','6÷(1-5÷4)=24','6+5+4+1=24','6×5-4-1=24'],h:'6 ÷ (1/4) = 24'},{q:'استخدم: 2، 5، 5، 10 للوصول الى 24',a:'(10-2)×(5-5÷5)=24',o:['10×2+5-5=24','(10-2)×(5-5÷5)=24','10+5+5+2=24','10×5÷2-5=24'],h:'8 × 3 = 24'},{q:'استخدم: 3، 3، 7، 7 للوصول الى 24',a:'(3+3÷7)×7=24',o:['7×3+3=24','(3+3÷7)×7=24','7+7+3+3=24','7×3×3÷7=24'],h:'(3 + 3/7) × 7 = 24'},{q:'استخدم: 2، 3، 5، 12 للوصول الى 24',a:'12×(5-3)×2=24',o:['12×2=24','12×(5-3)×2=24','12+5+3+2=24','12×5÷3+2=24'],h:'12 × 2 = 24'}],
+h:[{q:'استخدم: 1، 3، 4، 6 للوصول الى 24',a:'6÷(1-3÷4)=24',o:['6×4=24','6÷(1-3÷4)=24','6+4+3+1=24','6×3+4+1=24'],h:'6 ÷ (1/4) = 24'},{q:'استخدم: 2، 4، 6، 8 للوصول الى 24',a:'8×6÷(4-2)=24',o:['8×6÷(4-2)=24','8+6+4+2=24','8×4-6-2=24','8×6÷4×2=24'],h:'48 ÷ 2 = 24'},{q:'استخدم: 1، 2، 7، 7 للوصول الى 24',a:'(7-1)×(7-2)=24',o:['7×7-1×2=24','(7-1)×(7-2)=24','7+7+2+1=24','7×2+7+1=24'],h:'6 × 4 = 24'},{q:'استخدم: 3، 5، 5، 8 للوصول الى 24',a:'8×5÷(5-3)=24',o:['8×5÷(5-3)=24','8+5+5+3=24','8×3+5-5=24','8×5-5×3=24'],h:'40 ÷ 2 = 24'},{q:'استخدم: 1، 1، 1، 1 للوصول الى 24',a:'(1+1+1+1)! = 24',o:['1+1+1+1=24','(1+1+1+1)! = 24','1×1×1×1=24','11+11+1+1=24'],h:'4! = 4×3×2×1 = 24'}]
+}},
+wp:{t:'مسائل الرياضيات الواقعية',i:'📝',c:'linear-gradient(135deg,#a8edea,#fed6e3)',q:{
+e:[{q:'انت صاحب متجر حلويات! اشتريت 24 حبة بـ 3 جنيهات للحبة. تريد ربح 50%. بكم تبيع الحبة الواحدة؟',a:'4.5',o:['3.5','4','4.5','5'],h:'التكلفة + 50% من التكلفة = 3 + 1.5'},{q:'لديك 50 جنيهاً. اشتريت 3 كتب بـ 8 جنيهات للكتاب. كم تبقى؟',a:'26',o:['24','26','28','30'],h:'50 - (3 × 8)'},{q:'رحلة مدرسية: 28 طالباً، كل حافلة تسع 7 طلاب. كم حافلة نحتاج؟',a:'4',o:['3','4','5','6'],h:'28 ÷ 7'},{q:'تبدأ الحصة الساعة 8:15 صباحاً وتستمر 45 دقيقة. متى تنتهي؟',a:'9:00',o:['8:45','9:00','9:15','9:30'],h:'15 + 45 = 60 دقيقة'},{q:'سعر 5 اقلام 15 جنيهاً. كم سعر 8 اقلام؟',a:'24',o:['20','22','24','26'],h:'سعر القلم = 15 ÷ 5 = 3'}],
+m:[{q:'مزرعة فيها 48 حيواناً. 1/3 منها ابقار و 1/4 خراف. كم عدد الدجاج؟',a:'20',o:['16','18','20','24'],h:'1/3 من 48 = 16، 1/4 من 48 = 12'},{q:'سيارة تستهلك 8 لترات بنزين لكل 100 كم. كم لتراً تحتاج لـ 350 كم؟',a:'28',o:['24','26','28','30'],h:'8 × 3.5'},{q:'3 عمال ينظفون حديقة في 4 ساعات. كم ساعة يحتاج 6 عمال؟',a:'2',o:['1','2','3','4'],h:'3 × 4 = 6 × س'},{q:'سعر القميص 80 جنيهاً بعد خصم 20%. ما السعر الاصلي؟',a:'100',o:['90','95','100','105'],h:'80 = 80% من السعر الاصلي'},{q:'محيط حديقة مربعة 36 متراً. زرعت فيها ازهار كل متر مربع. كم زهرة؟',a:'81',o:['72','81','90','100'],h:'المحيط = 36، الضلع = 9، المساحة = 81'}],
+h:[{q:'تاجر اشترى 30 كيلو تفاح بـ 5 جنيهات للكيلو. باع 2/3 بـ 7 جنيهات و 1/3 بـ 6 جنيهات. ما الربح؟',a:'40',o:['30','35','40','45'],h:'التكلفة = 150، المبيع = 140 + 60 = 200'},{q:'في سباق: الاول اسرع من الثاني بـ 20%، والثاني اسرع من الثالث بـ 25%. كم % اسرع الاول من الثالث؟',a:'50',o:['40','45','50','55'],h:'1.20 × 1.25 = 1.50'},{q:'خزان ماء يمتلئ في 6 ساعات بانبوب واحد. بانبوبين: الاول يملأ في 6 ساعات والثاني يفرغ في 8 ساعات. كم ساعة للملء؟',a:'24',o:['18','20','24','28'],h:'1/6 - 1/8 = 1/24'},{q:'مدرسة فيها 120 طالباً. 40% منهم يلعبون كرة القدم، 25% السلة، 15% اليد. كم طالباً لا يلعب شيئاً؟',a:'24',o:['18','20','24','30'],h:'100% - 40% - 25% - 15% = 20%'},{q:'قطار يغادر الساعة 9:15 صباحاً ويصل الساعة 2:45 مساءً. اذا كان السرعة 80 كم/س، فما المسافة؟',a:'440',o:['400','420','440','460'],h:'الزمن = 5.5 ساعات، المسافة = 80 × 5.5'}]
+,
+grade6:{t:'تحدي الصف السادس - الهندسة المتقدمة',i:'🎓',c:'linear-gradient(135deg,#E91E63,#9C27B0)',q:{
+e:[{q:'المربع طول ضلعه 6 سم. ما مساحته؟',a:'36',o:['24','30','36','42'],h:'المساحة = الضلع × الضلع = 6 × 6'},{q:'المستطيل طوله 8 سم وعرضه 5 سم. ما محيطه؟',a:'26',o:['20','24','26','30'],h:'المحيط = 2 × (الطول + العرض) = 2 × (8+5)'},{q:'ما النسبة المئوية لـ 25 من 100؟',a:'25%',o:['20%','25%','30%','50%'],h:'(25 ÷ 100) × 100 = 25%'},{q:'منشور طوله 10 سم ومساحة قاعدته 8 سم². ما حجمه؟',a:'80',o:['60','70','80','90'],h:'الحجم = مساحة القاعدة × الارتفاع = 8 × 10'},{q:'الهرم مساحة قاعدته 16 سم² وارتفاعه 6 سم. ما حجمه؟',a:'32',o:['24','32','48','96'],h:'حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع = 1/3 × 16 × 6'}],
+m:[{q:'مستطيل محيطه 28 سم وطوله 9 سم. ما عرضه؟',a:'5',o:['4','5','6','7'],h:'المحيط = 2×(طول+عرض) → 28 = 2×(9+عرض) → عرض = 5'},{q:'نسبة 40% من الطلاب ناجحون. اذا كان عدد الطلاب 250، كم عدد الناجحين؟',a:'100',o:['80','90','100','120'],h:'250 × 40% = 250 × 0.40 = 100'},{q:'منشور مستطيل القاعدة طوله 5 سم وعرضه 4 سم وارتفاعه 10 سم. ما حجمه؟',a:'200',o:['150','180','200','220'],h:'الحجم = الطول × العرض × الارتفاع = 5 × 4 × 10'},{q:'هرم مربع القاعدة طول ضلع القاعدة 6 سم وارتفاعه 8 سم. ما حجمه؟',a:'96',o:['72','96','144','288'],h:'حجم الهرم = 1/3 × (6×6) × 8 = 1/3 × 36 × 8'},{q:'مساحة مربع 64 سم². ما طول ضلعه؟',a:'8',o:['6','7','8','9'],h:'المساحة = الضلع² → الضلع = √64 = 8'}],
+h:[{q:'منشور مثلث القاعدة مساحة قاعدته 24 سم² وحجمه 360 سم³. ما ارتفاعه؟',a:'15',o:['12','14','15','18'],h:'الحجم = مساحة القاعدة × الارتفاع → 360 = 24 × ارتفاع → ارتفاع = 15'},{q:'في مدرسة 400 طالب، 35% يلعبون كرة القدم و 25% السلة. كم طالباً لا يلعب شيئاً؟',a:'160',o:['140','150','160','180'],h:'100% - 35% - 25% = 40% → 400 × 0.40 = 160'},{q:'هرم منتظم رباعي القاعدة طول ضلع القاعدة 10 سم وارتفاعه 12 سم. ما حجمه؟',a:'400',o:['300','350','400','480'],h:'حجم الهرم = 1/3 × (10×10) × 12 = 1/3 × 100 × 12'},{q:'مستطيل مساحته 72 سم² ومحيطه 36 سم. ما الفرق بين طوله وعرضه؟',a:'6',o:['4','5','6','8'],h:'لنفترض الطول = س، العرض = ص → س×ص=72 و 2(س+ص)=36 → س+ص=18 → س=12، ص=6 → الفرق = 6'},{q:'منشور سداسي القاعدة مساحة كل وجه 12 سم² وارتفاعه 5 سم. ما مجموع مساحة جميع الأوجه الجانبية؟',a:'360',o:['300','320','360','400'],h:'المنشور السداسي له 6 أوجه جانبية → 6 × 12 × 5 = 360'}]
+}}}}
+,g6:{t:'تحدي الصف السادس - الهندسة المتقدمة',i:'🎓',c:'linear-gradient(135deg,#E91E63,#9C27B0)',q:{
+e:[{q:'المربع طول ضلعه 6 سم. ما مساحته؟',a:'36',o:['24','30','36','42'],h:'المساحة = الضلع × الضلع = 6 × 6'},{q:'المستطيل طوله 8 سم وعرضه 5 سم. ما محيطه؟',a:'26',o:['20','24','26','30'],h:'المحيط = 2 × (الطول + العرض) = 2 × (8+5)'},{q:'ما النسبة المئوية لـ 25 من 100؟',a:'25%',o:['20%','25%','30%','50%'],h:'(25 ÷ 100) × 100 = 25%'},{q:'منشور طوله 10 سم ومساحة قاعدته 8 سم². ما حجمه؟',a:'80',o:['60','70','80','90'],h:'الحجم = مساحة القاعدة × الارتفاع = 8 × 10'},{q:'الهرم مساحة قاعدته 16 سم² وارتفاعه 6 سم. ما حجمه؟',a:'32',o:['24','32','48','96'],h:'حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع = 1/3 × 16 × 6'}],
+m:[{q:'مستطيل محيطه 28 سم وطوله 9 سم. ما عرضه؟',a:'5',o:['4','5','6','7'],h:'المحيط = 2×(طول+عرض) → 28 = 2×(9+عرض) → عرض = 5'},{q:'نسبة 40% من الطلاب ناجحون. اذا كان عدد الطلاب 250، كم عدد الناجحين؟',a:'100',o:['80','90','100','120'],h:'250 × 40% = 250 × 0.40 = 100'},{q:'منشور مستطيل القاعدة طوله 5 سم وعرضه 4 سم وارتفاعه 10 سم. ما حجمه؟',a:'200',o:['150','180','200','220'],h:'الحجم = الطول × العرض × الارتفاع = 5 × 4 × 10'},{q:'هرم مربع القاعدة طول ضلع القاعدة 6 سم وارتفاعه 8 سم. ما حجمه؟',a:'96',o:['72','96','144','288'],h:'حجم الهرم = 1/3 × (6×6) × 8 = 1/3 × 36 × 8'},{q:'مساحة مربع 64 سم². ما طول ضلعه؟',a:'8',o:['6','7','8','9'],h:'المساحة = الضلع² → الضلع = √64 = 8'}],
+h:[{q:'منشور مثلث القاعدة مساحة قاعدته 24 سم² وحجمه 360 سم³. ما ارتفاعه؟',a:'15',o:['12','14','15','18'],h:'الحجم = مساحة القاعدة × الارتفاع → 360 = 24 × ارتفاع → ارتفاع = 15'},{q:'في مدرسة 400 طالب، 35% يلعبون كرة القدم و 25% السلة. كم طالباً لا يلعب شيئاً؟',a:'160',o:['140','150','160','180'],h:'100% - 35% - 25% = 40% → 400 × 0.40 = 160'},{q:'هرم منتظم رباعي القاعدة طول ضلع القاعدة 10 سم وارتفاعه 12 سم. ما حجمه؟',a:'400',o:['300','350','400','480'],h:'حجم الهرم = 1/3 × (10×10) × 12 = 1/3 × 100 × 12'},{q:'مستطيل مساحته 72 سم² ومحيطه 36 سم. ما الفرق بين طوله وعرضه؟',a:'6',o:['4','5','6','8'],h:'لنفترض الطول = س، العرض = ص → س×ص=72 و 2(س+ص)=36 → س+ص=18 → س=12، ص=6 → الفرق = 6'},{q:'منشور سداسي القاعدة مساحة كل وجه 12 سم² وارتفاعه 5 سم. ما مجموع مساحة جميع الأوجه الجانبية؟',a:'360',o:['300','320','360','400'],h:'المنشور السداسي له 6 أوجه جانبية → 6 × 12 × 5 = 360'}]
+}}};,
+bingo:{t:'بينغو الرياضيات',i:'🎱',c:'linear-gradient(135deg,#FF6B35,#F15BB5)',q:{
+e:[{q:'🎱 تعليمات لعبة بينغو الرياضيات:
+
+1. اطبع بطاقة بينغو (5×5)
+2. اكتب أرقام عشوائية في كل مربع
+3. المعلن يقرأ مسألة مثل "7 + 8"
+4. ضع علامة على الإجابة الصحيحة
+5. من يكمل صفًا أو عمودًا يصرخ "بينغو!"
+
+كم ناتج: 9 + 6؟',a:'15',o:['14','15','16','13'],h:'9 + 6 = 15'}],
+m:[{q:'🎱 لعبة بينغو - المستوى المتوسط:
+
+التعليمات:
+1. اطبع بطاقة بينغو (5×5)
+2. اكتب أرقام من 1-50
+3. المعلن يقول مسألة ضرب
+
+كم ناتج: 7 × 8؟',a:'56',o:['48','54','56','64'],h:'7 × 8 = 56'}],
+h:[{q:'🎱 لعبة بينغو - المستوى الصعب:
+
+التعليمات:
+1. اطبع بطاقة بينغو (5×5)
+2. اكتب كسورًا مختلفة
+3. المعلن يقول كسرًا للتبسيط
+
+ما الكسر المبسط لـ 12/18؟',a:'2/3',o:['3/4','2/3','4/6','6/9'],h:'اقسم البسط والمقام على 6'}]
+}},
+twister:{t:'تويستر الرياضيات',i:'🦶',c:'linear-gradient(135deg,#00C853,#4ECDC4)',q:{
+e:[{q:'🦶 تعليمات لعبة تويستر الرياضيات:
+
+1. ارسم دوائر بالألوان على الأرض
+2. اكتب أرقام 1-10 في كل دائرة
+3. المعلن يقول: "اليد اليمنى على 3 + 4"
+
+أين تضع يدك؟',a:'7',o:['6','7','8','9'],h:'3 + 4 = 7'}],
+m:[{q:'🦶 تويستر الرياضيات - المتوسط:
+
+التعليمات:
+1. ارسم دوائر بأرقام 1-20
+2. المعلن يقول: "القدم اليسرى على 5 × 3"
+
+أين تضع قدمك؟',a:'15',o:['12','15','18','20'],h:'5 × 3 = 15'}],
+h:[{q:'🦶 تويستر الرياضيات - الصعب:
+
+التعليمات:
+1. ارسم دوائر بأرقام 1-30
+2. المعلن يقول: "اليد اليسرى على (12 + 8) ÷ 2"
+
+أين تضع يدك؟',a:'10',o:['8','10','12','14'],h:'(12 + 8) ÷ 2 = 10'}]
+}},
+race:{t:'سباق الحقائق',i:'🏃',c:'linear-gradient(135deg,#9B5DE5,#F15BB5)',q:{
+e:[{q:'🏃 تعليمات سباق الحقائق:
+
+1. قسم الفصل إلى فريقين
+2. كل فريق يحل مسائل الضرب
+3. من ينتهي أولاً يفوز
+
+كم ناتج: 4 × 5؟',a:'20',o:['15','20','25','30'],h:'4 × 5 = 20'}],
+m:[{q:'🏃 سباق الحقائق - المتوسط:
+
+1. فريقان يتنافسان
+2. حل مسائل الضرب والقسمة
+3. السرعة والدقة معاً
+
+كم ناتج: 72 ÷ 8؟',a:'9',o:['8','9','10','12'],h:'72 ÷ 8 = 9'}],
+h:[{q:'🏃 سباق الحقائق - الصعب:
+
+1. فريقان يتنافسان
+2. حل مسائل مركبة
+3. السرعة والدقة
+
+كم ناتج: (15 × 4) + (20 ÷ 5)؟',a:'64',o:['60','62','64','68'],h:'60 + 4 = 64'}]
+}},
+market:{t:'سوق الرياضيات',i:'🛒',c:'linear-gradient(135deg,#FF6B35,#FFE66D)',q:{
+e:[{q:'🛒 تعليمات سوق الرياضيات:
+
+1. كل طالب لديه 50 جنيه
+2. سعر التفاحة = 3 جنيهات
+3. اشتريت 4 تفاحات
+
+كم تبقى معك؟',a:'38',o:['36','38','40','42'],h:'50 - (4 × 3) = 38'}],
+m:[{q:'🛒 سوق الرياضيات - المتوسط:
+
+1. لديك 100 جنيه
+2. سعر القميص = 25 جنيه (خصم 20%)
+3. اشتريت قميصين
+
+كم تبقى؟',a:'60',o:['50','55','60','65'],h:'25 × 0.8 = 20, 20 × 2 = 40, 100 - 40 = 60'}],
+h:[{q:'🛒 سوق الرياضيات - الصعب:
+
+1. تاجر اشترى 30 كيلو تفاح
+2. سعر الشراء = 5 جنيه/كيلو
+3. باع 2/3 بـ 7 جنيه و 1/3 بـ 6 جنيه
+
+ما الربح؟',a:'40',o:['30','35','40','45'],h:'تكلفة = 150, مبيع = 140 + 60 = 200, ربح = 50'}]
+}},
+shapes:{t:'صياد الأشكال',i:'🔷',c:'linear-gradient(135deg,#43e97b,#00C853)',q:{
+e:[{q:'🔷 تعليمات صياد الأشكال:
+
+1. ابحث في الفصل عن أشكال
+2. سجل عدد المربعات
+3. سجل عدد المستطيلات
+
+كم زاوية قائمة في المربع؟',a:'4',o:['2','4','6','8'],h:'المربع له 4 زوايا قائمة'}],
+m:[{q:'🔷 صياد الأشكال - المتوسط:
+
+1. ابحث عن أشكال ثلاثية الأبعاد
+2. سجل عدد الوجوه
+3. سجل عدد الرؤوس
+
+كم وجهاً للمكعب؟',a:'6',o:['4','5','6','8'],h:'المكعب له 6 وجوه'}],
+h:[{q:'🔷 صياد الأشكال - الصعب:
+
+1. ابحث عن أشكال في الطبيعة
+2. احسب محيط المستطيل
+3. احسب مساحة المثلث
+
+مساحة مثلث قاعدته 10 وارتفاعه 8 = ؟',a:'40',o:['30','35','40','45'],h:'1/2 × 10 × 8 = 40'}]
+}},
+dice:{t:'نرد الأفعال',i:'🎲',c:'linear-gradient(135deg,#667eea,#4facfe)',q:{
+e:[{q:'🎲 تعليمات نرد الأفعال:
+
+1. رمي نردين: نرد أرقام + نرد حركات
+2. الحركات: قفزة، طقطقة، دوران
+3. افعل الحركة بعدد المرات
+
+نرد الأرقام = 4, نرد الحركة = قفزات
+كم قفزة؟',a:'4',o:['3','4','5','6'],h:'افعل الحركة 4 مرات'}],
+m:[{q:'🎲 نرد الأفعال - المتوسط:
+
+1. نرد الأرقام (1-12)
+2. نرد العملية (+, -, ×)
+3. احسب وافعل
+
+الرقم = 7, العملية = × 3
+كم ناتج؟',a:'21',o:['18','20','21','24'],h:'7 × 3 = 21'}],
+h:[{q:'🎲 نرد الأفعال - الصعب:
+
+1. نردان أرقام + نرد عملية
+2. احسب الناتج
+3. افعل الحركة
+
+الأرقام = 8 و 4, العملية = ÷
+كم ناتج؟',a:'2',o:['2','3','4','5'],h:'8 ÷ 4 = 2'}]
+}},
+jeopardy:{t:'جيبردي الرياضيات',i:'❓',c:'linear-gradient(135deg,#E91E63,#FF6B35)',q:{
+e:[{q:'❓ جيبردي - فئة: الجمع (100 نقطة)
+
+فريقان يتنافسان
+اختر الفئة والنقاط
+
+5 + 7 = ؟',a:'12',o:['10','11','12','13'],h:'5 + 7 = 12'}],
+m:[{q:'❓ جيبردي - فئة: الضرب (200 نقطة)
+
+فريقان يتنافسان
+اختر الفئة والنقاط
+
+9 × 8 = ؟',a:'72',o:['64','70','72','81'],h:'9 × 8 = 72'}],
+h:[{q:'❓ جيبردي - فئة: الكسور (300 نقطة)
+
+فريقان يتنافسان
+اختر الفئة والنقاط
+
+3/4 + 1/2 = ؟',a:'5/4',o:['4/6','5/4','1','3/2'],h:'3/4 + 2/4 = 5/4'}]
+}},
+hopscotch:{t:'قفز على الإجابة',i:'⬜',c:'linear-gradient(135deg,#9C27B0,#E91E63)',q:{
+e:[{q:'⬜ تعليمات قفز على الإجابة:
+
+1. ارسم مربعات بالأرقام 1-10
+2. المعلن يسأل: "3 + 2"
+3. اقفز على الإجابة الصحيحة
+
+كم ناتج: 3 + 2؟',a:'5',o:['4','5','6','7'],h:'3 + 2 = 5'}],
+m:[{q:'⬜ قفز على الإجابة - المتوسط:
+
+1. ارسم مربعات بالأرقام 1-20
+2. المعلن يسأل مسائل ضرب
+3. اقفز على الإجابة
+
+كم ناتج: 6 × 3؟',a:'18',o:['15','16','18','20'],h:'6 × 3 = 18'}],
+h:[{q:'⬜ قفز على الإجابة - الصعب:
+
+1. ارسم مربعات بالأرقام 1-30
+2. المعلن يسأل مسائل مركبة
+3. اقفز على الإجابة
+
+كم ناتج: (7 × 4) - 5؟',a:'23',o:['21','22','23','24'],h:'28 - 5 = 23'}]
+}}
+
+let cg2=null,cd='m',cqi=0,cs=0,ti=null,tl=60,qs=[],tp=0,tg=0,sk=0,csk=0;
+
+function shs(id,btn){document.querySelectorAll('.st').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));btn.classList.add('on');}
+
+function og(gid){cg2=gid;const g=GD[gid];document.getElementById('mt').textContent=g.t;document.getElementById('mic').textContent=g.i;document.getElementById('mh').style.background=g.c;document.getElementById('spb').style.background=g.c;document.getElementById('rpb').style.background=g.c;document.getElementById('ss').style.display='block';document.getElementById('gi').style.display='none';document.getElementById('rs').style.display='none';document.getElementById('mo').classList.add('on');document.querySelectorAll('.db').forEach(b=>b.classList.remove('sel'));document.querySelector('.db:nth-child(2)').classList.add('sel');cd='m';}
+
+function cg(){document.getElementById('mo').classList.remove('on');if(ti)clearInterval(ti);}
+
+function sd(d){cd=d;document.querySelectorAll('.db').forEach(b=>b.classList.remove('sel'));event.target.classList.add('sel');}
+
+function sg(){const g=GD[cg2];qs=[...g.q[cd]];qs.sort(()=>Math.random()-.5);cqi=0;cs=0;csk=0;document.getElementById('ss').style.display='none';document.getElementById('gi').style.display='block';document.getElementById('rs').style.display='none';lq();}
+
+function lq(){const q=qs[cqi];document.getElementById('cq').textContent=cqi+1;document.getElementById('tq').textContent=qs.length;document.getElementById('pf').style.width=((cqi+1)/qs.length*100)+'%';document.getElementById('cs').textContent=cs;document.getElementById('gq').innerHTML=q.q;document.getElementById('ht').classList.remove('on');document.getElementById('fb').classList.remove('on');const so=[...q.o].sort(()=>Math.random()-.5);document.getElementById('ao').innerHTML=so.map(o=>`<button class="ab" onclick="ca(this,'${o}')">${o}</button>`).join('');tl=cg2=='g6'?100:(cd=='e'?90:cd=='m'?60:45);st();}
+
+function st(){if(ti)clearInterval(ti);const te=document.getElementById('tm');te.classList.remove('wa');ti=setInterval(()=>{tl--;te.textContent='⏱️ '+tl;if(tl<=10)te.classList.add('wa');if(tl<=0){clearInterval(ti);sf(false,'انتهى الوقت! ⏰');setTimeout(nq,1500);}},1000);}
+
+function ca(btn,sel){clearInterval(ti);const q=qs[cqi];const ok=sel==q.a;document.querySelectorAll('.ab').forEach(b=>b.disabled=true);if(ok){btn.classList.add('co');const p=cd=='e'?10:cd=='m'?20:30;const tb=Math.floor(tl/10);const sb=csk>=2?5:0;const tp2=p+tb+sb;cs+=tp2;csk++;sf(true,'اجابة صحيحة! +'+tp2+' ⭐');}else{btn.classList.add('wr');document.querySelectorAll('.ab').forEach(b=>{if(b.textContent==q.a)b.classList.add('co');});csk=0;sf(false,'اجابة خاطئة! الاجابة الصحيحة: '+q.a);}document.getElementById('cs').textContent=cs;setTimeout(nq,1500);}
+
+function sf(ok,msg){const f=document.getElementById('fb');f.className='fb on '+(ok?'ok':'no');f.textContent=msg;}
+
+function sh(){if(cs>=5){cs-=5;document.getElementById('cs').textContent=cs;document.getElementById('ht').textContent='💡 '+qs[cqi].h;document.getElementById('ht').classList.add('on');}else{sf(false,'لا تملك نقاط كافية للتلميح! 😅');}}
+
+function nq(){cqi++;if(cqi<qs.length){lq();}else{sr();}}
+
+function sr(){document.getElementById('gi').style.display='none';document.getElementById('rs').style.display='block';const ms=cg2=='g6'?qs.length*40:qs.length*(cd=='e'?20:cd=='m'?30:45);const pc=(cs/ms)*100;document.getElementById('fs').textContent=cs+' ⭐';let st3='';const sc=pc>=80?3:pc>=50?2:1;for(let i=0;i<3;i++){if(i<sc)st3+='<span style="animation-delay:'+(i*.2)+'s">⭐</span>';else st3+='<span style="animation-delay:'+(i*.2)+'s;opacity:.3;filter:grayscale(1)">⭐</span>';}document.getElementById('st2').innerHTML=st3;let msg='';if(pc>=80){msg='انت عبقري الرياضيات! 🧠✨ اداء رائع جداً!';cf();}else if(pc>=50){msg='احسنت! اداء جيد! استمر في التمرين! 💪';}else{msg='لا بأس! حاول مرة اخرى، التمرين يجعلك افضل! 🌟';}document.getElementById('rm').textContent=msg;tp+=cs;tg++;if(csk>sk)sk=csk;document.getElementById('tp').textContent=tp;document.getElementById('tg').textContent=tg;document.getElementById('sk').textContent=sk;document.getElementById('pp').textContent=tp;document.getElementById('pg').textContent=tg;ca2();}
+
+function ca2(){if(tg>=1)document.getElementById('a1').classList.remove('lk');if(sk>=5)document.getElementById('a2').classList.remove('lk');if(tp>=500)document.getElementById('a4').classList.remove('lk');let uc=0;document.querySelectorAll('.ac:not(.lk)').forEach(()=>uc++);document.getElementById('pa').textContent=uc;}
+
+function rg(){sg();}
+
+function cf(){const cc=document.getElementById('cc');cc.innerHTML='';const cl=['#FF6B35','#4ECDC4','#FFE66D','#9B5DE5','#F15BB5','#00C853'];for(let i=0;i<50;i++){const c=document.createElement('div');c.className='cf';c.style.left=Math.random()*100+'%';c.style.background=cl[Math.floor(Math.random()*cl.length)];c.style.animationDelay=Math.random()*2+'s';c.style.borderRadius=Math.random()>.5?'50%':'0';c.style.width=(Math.random()*10+5)+'px';c.style.height=(Math.random()*10+5)+'px';cc.appendChild(c);}setTimeout(()=>{cc.innerHTML='';},3000);}
+
+document.getElementById('mo').addEventListener('click',function(e){if(e.target===this)cg();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cg();});
+
+<!-- Physical Games Special Interface -->
+<div class="phys-game" id="phys-game" style="display:none">
+<div class="phys-instructions" id="phys-instructions">
+<h3>📋 تعليمات اللعبة</h3>
+<ul id="phys-steps"></ul>
+</div>
+<div class="phys-materials" id="phys-materials">
+<h4>🛠️ المواد المطلوبة</h4>
+<div id="phys-mat-list"></div>
+</div>
+<div class="phys-score-board" id="phys-score-board">
+<div class="phys-score-item"><div class="num" id="phys-players">2</div><div class="lbl">عدد اللاعبين</div></div>
+<div class="phys-score-item"><div class="num" id="phys-time">10</div><div class="lbl">الدقائق</div></div>
+<div class="phys-score-item"><div class="num" id="phys-diff">سهل</div><div class="lbl">المستوى</div></div>
+</div>
+<div id="phys-content"></div>
+<button class="pb phys-action-btn" id="phys-start-btn" onclick="startPhysicalGame()">ابدأ اللعبة الفعلية! 🎮</button>
+<button class="pb" style="background:#eee;color:#666;margin-top:10px" onclick="cg()">العودة للالعاب 🏠</button>
+</div>
+
+// Physical Games Data
+const PHYSICAL_GAMES = {
+  bingo: {
+    title: 'بينغو الرياضيات',
+    icon: '🎱',
+    players: '2-20',
+    time: '10-15',
+    materials: ['بطاقات بينغو (PDF)', 'أقلام أو علامات', 'مسائل رياضية'],
+    steps: [
+      '1. اطبع بطاقة بينغو (5×5 مربعات)',
+      '2. اكتب أرقام عشوائية في كل مربع',
+      '3. المعلن يقرأ مسألة رياضية',
+      '4. اللاعبون يضعون علامة على الإجابة الصحيحة',
+      '5. من يكمل صفًا أو عمودًا أو قطرًا يصرخ "بينغو!"',
+      '6. تحقق من إجابات الفائز'
+    ],
+    tips: 'يمكنك تغيير المسائل حسب مستوى الصف - جمع للأولى، ضرب للرابعة، كسور للسادسة'
+  },
+  twister: {
+    title: 'تويستر الرياضيات',
+    icon: '🦶',
+    players: '2-6',
+    time: '10',
+    materials: ['ورق ملون أو طباشير', 'مساحة فارغة', 'قائمة مسائل'],
+    steps: [
+      '1. ارسم دوائر ملونة على الأرض (6 دوائر)',
+      '2. اكتب أرقام 1-20 في كل دائرة',
+      '3. المعلن يقول: "اليد اليمنى على 3 + 4"',
+      '4. اللاعب يضع يده على الرقم 7',
+      '5. تستمر اللعبة حتى يسقط أحد اللاعبين',
+      '6. من يبقى آخراً يفوز!'
+    ],
+    tips: 'استخدم مسائل متنوعة: جمع، طرح، ضرب حسب مستوى اللاعبين'
+  },
+  race: {
+    title: 'سباق الحقائق',
+    icon: '🏃',
+    players: 'فريقان',
+    time: '5-10',
+    materials: ['ورق A4', 'أقلام', 'مؤقت'],
+    steps: [
+      '1. قسم الفصل إلى فريقين متساويين',
+      '2. اكتب 20 مسألة على الورق',
+      '3. الفريق الأول يحل المسائل بسرعة',
+      '4. الفريق الثاني يتحقق من الإجابات',
+      '5. من ينتهي أولاً وبدون أخطاء يفوز',
+      '6. كرر اللعبة مع مسائل جديدة'
+    ],
+    tips: 'استخدم جداول الضرب للصف الثالث، ومسائل مركبة للصف السادس'
+  },
+  market: {
+    title: 'سوق الرياضيات',
+    icon: '🛒',
+    players: '4-8',
+    time: '15-20',
+    materials: ['عملات وهمية (PDF)', 'بطاقات سلع', 'آلة حاسبة'],
+    steps: [
+      '1. وزع 100 جنيه وهمي على كل طالب',
+      '2. ضع بطاقات السلع مع الأسعار',
+      '3. الطلاب يشتروا ويبيعوا فيما بينهم',
+      '4. احسب الربح والخسارة',
+      '5. من يجمع أكبر مبلغ يفوز',
+      '6. ناقش استراتيجيات الشراء والبيع'
+    ],
+    tips: 'أضف خصومات وعروض خاصة لجعل اللعبة أكثر واقعية'
+  },
+  shapes: {
+    title: 'صياد الأشكال',
+    icon: '🔷',
+    players: '2-10',
+    time: '10',
+    materials: ['ورق وتلوين', 'قائمة أشكال', 'مؤقت'],
+    steps: [
+      '1. اكتب قائمة بـ 10 أشكال هندسية',
+      '2. امنح كل لاعب ورقة لتسجيل النتائج',
+      '3. بدء الوقت (5 دقائق)',
+      '4. اللاعبون يبحثون عن الأشكال في الفصل',
+      '5. يلتقطون صورًا أو يرسمون ما وجدوه',
+      '6. من يجد أكبر عدد يفوز'
+    ],
+    tips: 'شجع الطلاب على البحث عن أشكال ثلاثية الأبعاد أيضًا'
+  },
+  dice: {
+    title: 'نرد الأفعال',
+    icon: '🎲',
+    players: '2-6',
+    time: '10',
+    materials: ['نردان (أرقام + أفعال)', 'مساحة للحركة'],
+    steps: [
+      '1. نرد الأرقام: 1-6',
+      '2. نرد الأفعال: قفزة، طقطقة، دوران، تسلق،...',
+      '3. ارمِ النردين معًا',
+      '4. اقرأ الرقم والفعل',
+      '5. افعل الحركة بعدد المرات المطلوبة',
+      '6. من ينهي 5 جولات أولاً يفوز'
+    ],
+    tips: 'استخدم أفعالًا آمنة ومناسبة لعمر الطلاب'
+  },
+  jeopardy: {
+    title: 'جيبردي الرياضيات',
+    icon: '❓',
+    players: 'فريقان',
+    time: '20-30',
+    materials: ['لوحة بيضاء', 'بطاقات أسئلة', 'مؤقت'],
+    steps: [
+      '1. قسم اللوحة إلى فئات (هندسة، كسور، نسبة مئوية، مسائل نصية)',
+      '2. كل فئة لها أسئلة بـ 100، 200، 300، 400، 500 نقطة',
+      '3. الفريق يختار الفئة والنقاط',
+      '4. الإجابة الصحيحة = النقاط، الخاطئة = خصم النصف',
+      '5. من يجمع أكبر عدد من النقاط يفوز',
+      '6. أضف سؤال "الجائزة الكبرى" في النهاية'
+    ],
+    tips: 'جهز أسئلة متنوعة الصعوبة لتناسب جميع المستويات'
+  },
+  hopscotch: {
+    title: 'قفز على الإجابة',
+    icon: '⬜',
+    players: '4-15',
+    time: '10',
+    materials: ['طباشير أو شريط لاصق', 'مساحة فارغة'],
+    steps: [
+      '1. ارسم مربعات بالأرقام 1-20 على الأرض',
+      '2. المعلن يسأل مسألة رياضية',
+      '3. الطالب يركض ويقفز على الإجابة الصحيحة',
+      '4. الإجابة الصحيحة = نقطة',
+      '5. الإجابة الخاطئة = خسارة الدور',
+      '6. من يجمع 5 نقاط أولاً يفوز'
+    ],
+    tips: 'استخدم مسائل سهلة للصف الأول ومركبة للصف السادس'
+  }
+};
+
+function showPhysicalGame(gid) {
+  const game = PHYSICAL_GAMES[gid];
+  if (!game) return;
+
+  // Hide other sections
+  document.getElementById('ss').style.display = 'none';
+  document.getElementById('gi').style.display = 'none';
+  document.getElementById('rs').style.display = 'none';
+  document.getElementById('phys-game').style.display = 'block';
+
+  // Update header
+  document.getElementById('mt').textContent = game.title;
+  document.getElementById('mic').textContent = game.icon;
+  document.getElementById('mh').style.background = GD[gid].c;
+
+  // Update instructions
+  const stepsList = document.getElementById('phys-steps');
+  stepsList.innerHTML = game.steps.map(step => `<li>${step}</li>`).join('');
+
+  // Update materials
+  const matList = document.getElementById('phys-mat-list');
+  matList.innerHTML = game.materials.map(mat => `<span>${mat}</span>`).join('');
+
+  // Update score board
+  document.getElementById('phys-players').textContent = game.players;
+  document.getElementById('phys-time').textContent = game.time;
+  document.getElementById('phys-diff').textContent = cd === 'e' ? 'سهل' : cd === 'm' ? 'متوسط' : 'صعب';
+
+  // Update content with tips
+  document.getElementById('phys-content').innerHTML = `
+    <div style="background:#E3F2FD;border:3px solid #2196F3;border-radius:15px;padding:20px;margin:20px 0;text-align:right">
+      <h4 style="color:#1565C0;margin-bottom:10px">💡 نصيحة المعلم</h4>
+      <p style="color:#0D47A1;font-size:1rem">${game.tips}</p>
+    </div>
+    <div style="text-align:center;padding:20px">
+      <div style="font-size:4rem;margin-bottom:15px">${game.icon}</div>
+      <h3 style="color:var(--d);margin-bottom:10px">جاهز للعب؟</h3>
+      <p style="color:#666">اتبع التعليمات أعلاه وابدأ المغامرة!</p>
+    </div>
+  `;
+
+  // Update button color
+  document.getElementById('phys-start-btn').style.background = GD[gid].c;
+}
+
+function startPhysicalGame() {
+  // Show the quiz questions for this physical game
+  document.getElementById('phys-game').style.display = 'none';
+  document.getElementById('gi').style.display = 'block';
+  sg();
+}
+
+// Override og function to handle physical games
+const original_og = og;
+og = function(gid) {
+  cg2 = gid;
+  const g = GD[gid];
+
+  // Check if it's a physical game
+  if (['bingo','twister','race','market','shapes','dice','jeopardy','hopscotch'].includes(gid)) {
+    document.getElementById('mt').textContent = g.t;
+    document.getElementById('mic').textContent = g.i;
+    document.getElementById('mh').style.background = g.c;
+    document.getElementById('mo').classList.add('on');
+    showPhysicalGame(gid);
+    return;
+  }
+
+  // Default behavior for digital games
+  document.getElementById('mt').textContent = g.t;
+  document.getElementById('mic').textContent = g.i;
+  document.getElementById('mh').style.background = g.c;
+  document.getElementById('spb').style.background = g.c;
+  document.getElementById('rpb').style.background = g.c;
+  document.getElementById('ss').style.display = 'block';
+  document.getElementById('gi').style.display = 'none';
+  document.getElementById('rs').style.display = 'none';
+  document.getElementById('phys-game').style.display = 'none';
+  document.getElementById('mo').classList.add('on');
+  document.querySelectorAll('.db').forEach(b => b.classList.remove('sel'));
+  document.querySelector('.db:nth-child(2)').classList.add('sel');
+  cd = 'm';
+};
+
+// Update achievements check
+const original_ca2 = ca2;
+ca2 = function() {
+  original_ca2();
+  if (tg >= 3) document.getElementById('a10').classList.remove('lk');
+  if (tp >= 100) document.getElementById('a9').classList.remove('lk');
+  if (tp >= 200) document.getElementById('a11').classList.remove('lk');
+  if (sk >= 3) document.getElementById('a12').classList.remove('lk');
+};
+
+console.log('Mr Mina Atallah loaded! 🧮✨');
+</script>
+</body>
+</html>
